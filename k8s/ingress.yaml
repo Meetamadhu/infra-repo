@@ -1,0 +1,56 @@
+# k8s/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-task-processor
+  namespace: ai-task-processor
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - app.example.com
+    - api.example.com
+    secretName: ai-task-processor-tls
+  rules:
+  - host: app.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 3000
+  - host: api.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: backend
+            port:
+              number: 5000
+---
+# Certificate for HTTPS
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ai-task-processor-cert
+  namespace: ai-task-processor
+spec:
+  secretName: ai-task-processor-tls
+  duration: 2160h # 90d
+  renewBefore: 720h # 30d
+  commonName: app.example.com
+  dnsNames:
+  - app.example.com
+  - api.example.com
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer

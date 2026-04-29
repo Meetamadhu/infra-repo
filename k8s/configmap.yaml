@@ -1,0 +1,14 @@
+# k8s/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-task-processor-config
+  namespace: ai-task-processor
+data:
+  NODE_ENV: "production"
+  MONGODB_URI: "mongodb://mongo:27017/ai-task-processor"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  FRONTEND_URL: "https://app.example.com"
+  # Used only for documentation / future runtime-config; the React bundle bakes REACT_APP_API_URL at docker build (see app-repo frontend Dockerfile and CI).
+  REACT_APP_API_URL: "https://api.example.com/api"

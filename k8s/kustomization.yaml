@@ -1,0 +1,41 @@
+# k8s/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: ai-task-processor
+  namespace: ai-task-processor
+
+# Create namespace
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - mongodb-statefulset.yaml
+  - redis-statefulset.yaml
+  - backend-deployment.yaml
+  - frontend-deployment.yaml
+  - worker-deployment.yaml
+  - ingress.yaml
+
+# Common labels applied to all resources
+commonLabels:
+  app: ai-task-processor
+  version: v1
+
+# Image names must match container `image:` fields in deployments (Kustomize rewrites newName:newTag).
+# CI updates docker.io/your-username and newTag on main. Override locally or per-environment as needed.
+images:
+  - name: ai-task-processor-frontend
+    newName: docker.io/your-username/ai-task-processor-frontend
+    newTag: latest
+  - name: ai-task-processor-backend
+    newName: docker.io/your-username/ai-task-processor-backend
+    newTag: latest
+  - name: ai-task-processor-worker
+    newName: docker.io/your-username/ai-task-processor-worker
+    newTag: latest
+
+# Common metadata for all resources
+commonAnnotations:
+  "deployment.kubernetes.io/managed-by": "argocd"
+  "app.kubernetes.io/managed-by": "argocd"

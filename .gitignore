@@ -1,0 +1,60 @@
+# Infrastructure .gitignore
+
+# Environment files
+.env
+.env.local
+.env.*.local
+kubeconfig
+
+# Secrets (NEVER commit real secrets!)
+secrets/
+k8s/secret.yaml
+*.key
+*.pem
+*.crt
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Kubeconfig
+*.kubeconfig
+kubeconfig.yaml
+
+# Helm
+chart-*.tgz
+Chart.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+
+# Cache
+.cache/
+*.cache
+
+# Downloaded files
+downloads/
