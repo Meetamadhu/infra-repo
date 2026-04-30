@@ -53,6 +53,26 @@ spec:
           limits:
             memory: "512Mi"
             cpu: "1000m"
+        livenessProbe:
+          exec:
+            command:
+              - python
+              - -c
+              - "import os,redis; h=os.environ['REDIS_HOST']; p=int(os.environ.get('REDIS_PORT',6379)); redis.Redis(host=h,port=p,socket_connect_timeout=5).ping()"
+          initialDelaySeconds: 25
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+              - python
+              - -c
+              - "import os,redis; h=os.environ['REDIS_HOST']; p=int(os.environ.get('REDIS_PORT',6379)); redis.Redis(host=h,port=p,socket_connect_timeout=5).ping()"
+          initialDelaySeconds: 5
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: false
