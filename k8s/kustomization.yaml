@@ -26,14 +26,14 @@ commonLabels:
 # CI updates docker.io/your-username and newTag on main. Override locally or per-environment as needed.
 images:
   - name: ai-task-processor-frontend
-    newName: docker.io/your-username/ai-task-processor-frontend
-    newTag: latest
+    newName: docker.io/madhumeeta73/ai-task-processor-frontend
+    newTag: 4bef4a4460b541e14864c0c5c9d02e2b7254218e
   - name: ai-task-processor-backend
-    newName: docker.io/your-username/ai-task-processor-backend
-    newTag: latest
+    newName: docker.io/madhumeeta73/ai-task-processor-backend
+    newTag: 4bef4a4460b541e14864c0c5c9d02e2b7254218e
   - name: ai-task-processor-worker
-    newName: docker.io/your-username/ai-task-processor-worker
-    newTag: latest
+    newName: docker.io/madhumeeta73/ai-task-processor-worker
+    newTag: 4bef4a4460b541e14864c0c5c9d02e2b7254218e
 
 # Common metadata for all resources
 commonAnnotations:
